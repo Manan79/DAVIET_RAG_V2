@@ -13,6 +13,3 @@ wheels/
 
 RAG/
 VectorDB/
-Ingestion/chunking.py
-Ingestion/data_processing.py
-Ingestion/pdf_data.py
