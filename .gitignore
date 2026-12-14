@@ -11,5 +11,6 @@ wheels/
 .env
 
 
-RAG/
+RAG/agentic_rag.py
+
 
