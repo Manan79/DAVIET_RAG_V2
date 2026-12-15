@@ -55,7 +55,7 @@ class Model_routing():
             model = ChatOpenRouter(model = 'openai/gpt-4o-mini')
         else:
             model = ChatOpenRouter(model = 'anthropic/claude-sonnet-4.6')
-        print("\n\n Model config" , model , "\n\n")
+        # print("\n\n Model config" , model , "\n\n")
         return model
 
 

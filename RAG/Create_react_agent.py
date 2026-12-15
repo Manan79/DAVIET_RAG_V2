@@ -6,14 +6,14 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from VectorDB.qdrantdb import QdrantDatabase
-from VectorDB.embeddings import EmbeddingModel
+# from VectorDB.embeddings import EmbeddingModel
 from models.jev_model_routing import Model_routing
 from langgraph.graph import START , StateGraph , END
 from langchain.agents import create_agent
 from typing import TypedDict , Literal, Annotated , List
 from langchain.tools import tool
 from langgraph.checkpoint.memory import InMemorySaver
-from langchain_core.messages import HumanMessage
+# from langchain_core.messages import HumanMessage
 from langgraph.graph.message import add_messages
 
 
@@ -111,6 +111,7 @@ if __name__ == "__main__":
     result = new_workflow.invoke(workflow_input , config=config)
 
     print(result["final_response"])
+    print("Messaages" ,result["messages"])
 
     
 
