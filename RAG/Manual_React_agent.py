@@ -6,12 +6,11 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from VectorDB.qdrantdb import QdrantDatabase
-from VectorDB.embeddings import EmbeddingModel
+# from VectorDB.embeddings import EmbeddingModel
 from models.jev_model_routing import Model_routing
 
 from langgraph.graph import START , StateGraph , END
-from langchain.agents import create_agent
-from typing import TypedDict , Literal, Annotated , List
+from typing import TypedDict, Annotated , List
 from langgraph.prebuilt import ToolNode, tools_condition
 from langchain.tools import tool
 from langgraph.checkpoint.memory import InMemorySaver
@@ -24,7 +23,6 @@ class React_agent(TypedDict):
     user_query: str
     final_response: str
     # retrieved_context: str
-
 
 @tool
 def vector_store(query: str) -> str:
@@ -81,7 +79,7 @@ def brain_model(state: React_agent):
         result["final_response"] = response.content
     return result
 
-
+checkpointer = InMemorySaver()
 builder = StateGraph(React_agent)
 builder.add_node("agent", brain_model)
 builder.add_node("tools", tool_node)
@@ -89,8 +87,9 @@ builder.add_node("tools", tool_node)
 builder.add_edge(START, "agent")
 builder.add_conditional_edges("agent", tools_condition)
 builder.add_edge("tools", "agent")
+builder.add_edge("agent", END)
 
-graph = builder.compile()
+graph = builder.compile(checkpointer=checkpointer)
 
 
 
