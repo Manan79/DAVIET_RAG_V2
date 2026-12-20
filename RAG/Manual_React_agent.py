@@ -6,7 +6,6 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from VectorDB.qdrantdb import QdrantDatabase
-# from VectorDB.embeddings import EmbeddingModel
 from models.jev_model_routing import Model_routing
 
 from langgraph.graph import START , StateGraph , END
@@ -22,7 +21,6 @@ class React_agent(TypedDict):
     messages: Annotated[List , add_messages]
     user_query: str
     final_response: str
-    # retrieved_context: str
 
 @tool
 def vector_store(query: str) -> str:
@@ -101,8 +99,6 @@ if __name__ == "__main__":
         query = input("Enter your message: ")
         workflow_input = {
             "messages": [],
-            # "retriever_docs": [],
-            # 'max_retries': 0,
             'user_query': query,
             'final_response': ""
         }
